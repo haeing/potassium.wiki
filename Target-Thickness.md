@@ -97,6 +97,12 @@ $$
 S(E)=S_{\mathrm{elec}}(E)+S_{\mathrm{nuclear}}(E).
 $$
 
+The current SRIM data describe the energy loss and stopping range of **protons passing through Argon**.
+
+For other incident particles, such as **alpha particles in Argon**, SRIM can be downloaded from the official SRIM website:
+
+- [SRIM - The Stopping and Range of Ions in Matter](https://www.srim.org/)
+
 
 ## 4. Integrate the energy loss
 
