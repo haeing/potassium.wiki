@@ -6,7 +6,7 @@ The geometrical thickness `L` is an input. The calculated mass thickness is `ρL
 
 ## Inputs and execution
 
-| Parameter | Default | Unit or meaning |
+| Parameter | Default | Unit or meaning | 
 | --- | --- | --- |
 | `temperature_K` | 250 | K |
 | `pressure_bar` | 1.5 | bar, absolute pressure |
@@ -35,11 +35,11 @@ The calculation proceeds through reduced temperature and pressure, a Redlich–K
 
 ### Constants and unit conversion
 
-| Constant | Value used in the macro |
-| --- | --- |
+| Constant | Value used in the macro | Reference |
+| --- | --- | --- |
 | Gas constant `R` | 8.31 J/(mol·K) |
-| Critical temperature `Tc` | 151.111 K |
-| Critical pressure `Pc` | 4,905,619.87669 Pa |
+| Critical temperature `Tc` | 151.111 K | https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440371&Mask=E |
+| Critical pressure `Pc` | 4,905,619.87669 Pa | https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440371&Mask=E |
 | Molar mass `M` | 0.039948 kg/mol |
 | Ar acentric factor `ω` | −0.004 |
 | Reference-fluid acentric factor `ωref` | 0.3978 |
