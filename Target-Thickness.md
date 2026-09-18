@@ -29,14 +29,6 @@ root -l -b -q 'gas_target/target_thickness.cc(250.0, 1.5)'
 root -l -b -q 'gas_target/target_thickness.cc(250.0, 1.5, "data/SRIM_Argon_proton.root", 0.5, 0.001)'
 ```
 
-From the `gas_target` directory:
-
-```bash
-root -l -b -q 'target_thickness.cc(250.0, 1.5)'
-```
-
-An omitted or empty third argument selects the default ROOT file relative to the macro location. An explicitly supplied relative path is resolved from the current working directory. The energy scan and profile energy are controlled by `E_min`, `E_max`, `E_step`, and `E0` inside the macro.
-
 ## 1. Calculate the Ar density
 
 The calculation proceeds through reduced temperature and pressure, a Redlich–Kwong initial estimate, a Lee–Kesler compressibility correction, and conversion to mass density. The equations and constants below describe the implementation in `target_thickness.cc`.
