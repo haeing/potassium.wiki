@@ -127,3 +127,4 @@ E_{\mathrm{out}}=E(L),\qquad
 \Delta E=E_{\mathrm{in}}-E_{\mathrm{out}}.
 $$
 
+The energy loss $\Delta E$ is the **target thickness in MeV** for the selected incident proton energy. The macro prints it as `Energy thickness` in MeV and keV; this value depends on the incident energy.
