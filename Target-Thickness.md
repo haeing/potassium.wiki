@@ -76,8 +76,7 @@ For the default length $L=0.5\ \mathrm{cm}$:
 
 $$
 t_m\simeq0.004006017\times0.5
-=0.002003008\ \mathrm{g/cm^2}
-=2.003008\ \mathrm{mg/cm^2}.
+=0.002003008\ \mathrm{g/cm^2}.
 $$
 
 `L_target` represents the distance traveled through Ar. Entrance and exit windows or other materials are not included.
@@ -98,16 +97,6 @@ $$
 S(E)=S_{\mathrm{elec}}(E)+S_{\mathrm{nuclear}}(E).
 $$
 
-The SRIM units are numerically equivalent to the units needed for integration:
-
-$$
-1\ \frac{\mathrm{keV}}{\mathrm{mg/cm^2}}
-=1\ \frac{\mathrm{MeV\,cm^2}}{\mathrm{g}}.
-$$
-
-No numerical scale factor is needed when interpreting the branch values as MeV·cm²/g. `TGraph::Eval(E)` provides linear interpolation between energy points. The current input contains 18 points spanning 2–10 MeV. The macro checks that energies are strictly increasing and that stopping powers are finite and nonnegative.
-
-The projected-range and straggling branches and the stored TGraph objects are not used in this calculation. The stopping-power graph is constructed from the three branches above.
 
 ## 4. Integrate the energy loss
 
@@ -158,20 +147,9 @@ The following results use 180 K, 1.5 bar absolute pressure, a 5 mm target, and a
 | 3.9 | 3.776 | 0.124 |
 | 4.0 | 3.879 | 0.121 |
 
-The macro prints the ideal-gas model assumption, density, mass thickness, and the energy scan to the console. It writes these PDFs beside the macro, replacing existing files with the same names:
-
 - `gas_target/target_thickness.pdf`: total energy loss versus incident proton energy.
 - `gas_target/energy_profile_3p5MeV.pdf`: proton energy versus depth for a 3.5 MeV incident proton.
 
-The input SRIM ROOT file is read only. The macro does not write its calculated results to another ROOT file.
-
-## Scope and numerical checks
-
-- The density function requires finite, positive temperature in K and absolute pressure in bar. These checks validate numerical inputs, not the physical applicability of the ideal-gas approximation.
-- Every integration energy, including the proposed next energy, must remain within the SRIM table range. If it falls below 2 MeV, the macro stops instead of extrapolating or clamping the energy to zero. A table extending to lower energies is needed for those conditions.
-- The calculation assumes uniform Ar and the specified beam path length. It does not include window losses, scattering-induced path changes, or energy straggling.
-- The source SRIM text file states that its table was transcribed from a supplied image. Input-data accuracy and equation-of-state model errors are separate from numerical integration error.
-- For a 3.5 MeV proton under the default conditions, reducing the integration step from 10 μm to 5 μm changed the exit energy by less than 10⁻⁵ MeV. This check establishes integration-step consistency at those conditions, not overall physical accuracy.
 
 ## Source files
 
@@ -179,4 +157,3 @@ The input SRIM ROOT file is read only. The macro does not write its calculated r
 - [SRIM text table](https://github.com/haeing/potassium/blob/HEAD/data/SRIM_Argon_proton.txt)
 - [SRIM ROOT file](https://github.com/haeing/potassium/blob/HEAD/data/SRIM_Argon_proton.root)
 
-The source links refer to the repository's default branch; local changes become visible there after they are committed and pushed.
