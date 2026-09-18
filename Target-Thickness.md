@@ -69,7 +69,7 @@ This approximation is adopted for a calculation accepting a density error of app
 The macro assumes uniform temperature, pressure, and density along the beam path. For path length $L$:
 
 $$
-t_m=\int_0^L\rho\,dx=\rho L.
+t_m=\int_0^L\rho dx=\rho L.
 $$
 
 For the default length $L=0.5\ \mathrm{cm}$:
