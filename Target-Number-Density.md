@@ -68,34 +68,3 @@ $$
 N_t\simeq6.039050\times10^{19}\times0.5
 =3.019525\times10^{19}\ \mathrm{atoms/cm^2}.
 $$
-
-
-## 3. Consistency with mass thickness
-
-The macro also prints mass density and mass thickness using the same ideal-gas model as `target_thickness.cc`:
-
-$$
-\rho=\frac{PM}{RT}\times10^{-3}\quad[\mathrm{g/cm^3}],\qquad
- t_m=\rho L\quad[\mathrm{g/cm^2}].
-$$
-
-The factor $10^{-3}$ converts kg/m³ to g/cm³ when $M$ is in kg/mol. Multiplying $t_m$ by 1,000 gives mg/cm².
-
-Using molar mass in g/mol, the mass and atom-count expressions are related by
-
-$$
-n_V=\frac{\rho}{39.948}N_A,\qquad
-N_t=\frac{t_m}{39.948}N_A.
-$$
-
-
-## Default results
-
-For 180 K, 1.5 bar absolute pressure, and a 5 mm beam path:
-
-| Quantity | Result |
-| --- | --- |
-| Mass density | 0.004006017 g/cm³ |
-| Mass thickness | 2.003008 mg/cm² |
-| Volume number density | 6.039050 × 10¹⁹ atoms/cm³ |
-| Areal target number density | 3.019525 × 10¹⁹ atoms/cm² |
