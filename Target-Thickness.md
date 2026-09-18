@@ -1,14 +1,14 @@
 # Ar Gas Target Thickness
 
-`gas_target/target_thickness.cc` calculates the Ar gas density from temperature and absolute pressure, then uses the specified target length to calculate mass thickness and proton energy loss. The macro contains all constants and equations needed for the Ar density calculation.
+`gas_target/target_thickness.cc` calculates the Ar gas density from temperature and absolute pressure using the ideal-gas equation, then uses the specified target length to calculate mass thickness and proton energy loss. The macro contains all constants and equations needed for the Ar density calculation.
 
 The geometrical thickness `L` is an input. The calculated mass thickness is `ρL`, the mass per unit area along the beam path. The macro does not infer the geometrical thickness from a measured energy loss.
 
 ## Inputs and execution
 
-| Parameter | Default | Unit or meaning | 
+| Parameter | Default | Unit or meaning |
 | --- | --- | --- |
-| `temperature_K` | 250 | K |
+| `temperature_K` | 180 | K |
 | `pressure_bar` | 1.5 | bar, absolute pressure |
 | `L_target` | 0.5 | cm = 5 mm |
 | `dx` | 0.001 | cm = 10 μm |
@@ -25,137 +25,44 @@ root -l -b -q 'gas_target/target_thickness.cc()'
 To specify temperature and pressure explicitly, or supply all arguments:
 
 ```bash
-root -l -b -q 'gas_target/target_thickness.cc(250.0, 1.5)'
-root -l -b -q 'gas_target/target_thickness.cc(250.0, 1.5, "data/SRIM_Argon_proton.root", 0.5, 0.001)'
+root -l -b -q 'gas_target/target_thickness.cc(180.0, 1.5)'
+root -l -b -q 'gas_target/target_thickness.cc(180.0, 1.5, "data/SRIM_Argon_proton.root", 0.5, 0.001)'
 ```
 
 ## 1. Calculate the Ar density
 
-The calculation proceeds through reduced temperature and pressure, a Redlich–Kwong initial estimate, a Lee–Kesler compressibility correction, and conversion to mass density. The equations and constants below describe the implementation in `target_thickness.cc`.
-
-### Constants and unit conversion
+The macro assumes ideal-gas behavior, $Z=1$, and calculates density directly from $PV=nRT$. It requires only the gas constant and Ar molar mass; no iterative equation-of-state solver is used.
 
 | Constant | Value used in the macro | Reference |
 | --- | --- | --- |
-| Gas constant `R` | 8.31 J/(mol·K) |
-| Critical temperature `Tc` | 150.687 K | https://doi.org/10.1007/s10765-025-03603-8 |
-| Critical pressure `Pc` | 4,863,000 Pa = 4.863 MPa | https://doi.org/10.1007/s10765-025-03603-8 |
-| Molar mass `M` | 0.039948 kg/mol | https://webbook.nist.gov/cgi/cbook.cgi?Name=Argon |
-| Ar acentric factor `ω` | −0.004 |
-| Reference-fluid acentric factor `ωref` | 0.3978 |
+| Gas constant `R` | 8.31 J/(mol·K) | Numerical value used in the calculation |
+| Molar mass `M` | 0.039948 kg/mol | https://doi.org/10.1007/s10765-025-03603-8 |
 
-The critical constants are taken from Table 1 of the cited paper. Density is calculated with the Lee–Kesler method described below.
-
-Convert the input pressure from bar to Pa and calculate the reduced variables:
+Convert absolute pressure from bar to Pa and calculate the mass density:
 
 $$
 P[\mathrm{Pa}]=10^5P[\mathrm{bar}],\qquad
-T_r=\frac{T}{T_c},\qquad P_r=\frac{P}{P_c}.
+\rho[\mathrm{g/cm^3}]=\frac{PM}{RT}\times10^{-3}.
 $$
 
-### Redlich–Kwong initial estimate
-
-The initial compressibility estimate is calculated using the following expressions:
+With the units listed above, $PM/(RT)$ is in kg/m³. The factor $10^{-3}$ converts it to g/cm³. At the default conditions, 180 K and 1.5 bar absolute pressure:
 
 $$
-A=0.08664\frac{P_r}{T_r},\quad
-B=\frac{4.9340}{T_r^{3/2}},\quad
-C=A^2+A-AB,
+\rho=\frac{150000\times0.039948}{8.31\times180}\times10^{-3}
+\simeq0.004006017\ \mathrm{g/cm^3}.
 $$
 
-$$
-D=-\frac{C}{3}-\frac19,\qquad
-F=\frac{C}{6}+\frac{A^2B}{2}+\frac1{27},\qquad
-q=D^3+F^2.
-$$
+### Accuracy of the approximation
 
-Here, $F$ denotes `E_RK` in the code, to distinguish it from proton energy. For $q\geq0$:
+At low pressure, the departure from ideal-gas behavior can be estimated using the second virial coefficient:
 
 $$
-Z_{RK}=\sqrt[3]{F+\sqrt q}+\sqrt[3]{F-\sqrt q}+\frac13.
+Z\approx1+\frac{B(T)P}{RT}.
 $$
 
-For $q<0$:
+The [NIST Ar table](https://www.nist.gov/pml/sensor-science/fluid-metrology/database-thermophysical-properties-gases-used-semiconductor-2) gives $B(180\ \mathrm{K})=-59.95\ \mathrm{cm^3/mol}$ and $B(250\ \mathrm{K})=-27.69\ \mathrm{cm^3/mol}$. Converting these coefficients to m³/mol gives approximate $Z$ values of 0.9940 and 0.9980, respectively, at 1.5 bar. These estimates imply that the ideal-gas density is about 0.60% low at 180 K and 0.20% low at 250 K. Mass thickness has the same relative bias.
 
-$$
-Z_{RK}=2\sqrt{-D}\cos\left[-\frac13\arccos\left(\frac{F}{\sqrt{-D^3}}\right)\right]+\frac13.
-$$
-
-The implementation clamps the `acos` argument to the interval [−1, 1] to accommodate rounding. The initial reduced volume for the Lee–Kesler solver is
-
-$$
-V_{r,\mathrm{initial}}=Z_{RK}\frac{T_r}{P_r}.
-$$
-
-### Lee–Kesler correction
-
-For both the simple and reference fluids, calculate the following coefficients. These $B,C,D$ are separate from the Redlich–Kwong coefficients above.
-
-$$
-B=b_1-\frac{b_2}{T_r}-\frac{b_3}{T_r^2}-\frac{b_4}{T_r^3},\quad
-C=c_1-\frac{c_2}{T_r}+\frac{c_3}{T_r^3},\quad
-D=d_1+\frac{d_2}{T_r}.
-$$
-
-Solve the reduced-volume equation:
-
-$$
-f(V_r)=1-\frac{P_rV_r}{T_r}+\frac{B}{V_r}+\frac{C}{V_r^2}
-+\frac{D}{V_r^5}
-+\frac{c_4}{T_r^3V_r^2}\left(\beta+\frac{\gamma}{V_r^2}\right)
-\exp\left(-\frac{\gamma}{V_r^2}\right)=0.
-$$
-
-| Coefficient | Simple fluid | Reference fluid |
-| --- | ---: | ---: |
-| b1 | 0.1181193 | 0.2026579 |
-| b2 | 0.265728 | 0.331511 |
-| b3 | 0.154790 | 0.027655 |
-| b4 | 0.030323 | 0.203488 |
-| c1 | 0.0236744 | 0.0313385 |
-| c2 | 0.0186984 | 0.0503618 |
-| c3 | 0 | 0.016901 |
-| c4 | 0.042724 | 0.041577 |
-| d1 | 0.155488 × 10⁻⁴ | 0.48736 × 10⁻⁴ |
-| d2 | 0.623689 × 10⁻⁴ | 0.0740366 × 10⁻⁴ |
-| β | 0.65392 | 1.226 |
-| γ | 0.060167 | 0.03754 |
-
-`reduced_volume()` uses Newton–Raphson iteration with the analytical derivative implemented in `f_Vr(1, ...)`:
-
-$$
-V_{r,n+1}=V_{r,n}-\lambda\frac{f(V_{r,n})}{f'(V_{r,n})}.
-$$
-
-The step scale starts at $\lambda=1$ and is halved until the proposed volume is positive and finite and the absolute residual decreases. Convergence requires $|f|<10^{-10}$, with a maximum of 1,000 iterations. Failure to converge stops the calculation.
-
-The two solutions give
-
-$$
-Z_0=\frac{P_rV_{r,0}}{T_r},\qquad
-Z_{\mathrm{ref}}=\frac{P_rV_{r,\mathrm{ref}}}{T_r},
-$$
-
-and the Ar compressibility factor is
-
-$$
-Z=Z_0+\frac{\omega}{\omega_{\mathrm{ref}}}(Z_{\mathrm{ref}}-Z_0).
-$$
-
-### Mass density
-
-The density is calculated as
-
-$$
-\rho[\mathrm{g/cm^3}]=\frac{PM}{RTZ}\times10^{-3}.
-$$
-
-With the units listed above, $PM/(RTZ)$ is in kg/m³. The factor $10^{-3}$ converts it to g/cm³. At 250 K and 1.5 bar absolute pressure:
-
-$$
-Z\simeq0.998041932,\qquad
-\rho\simeq0.002889990927\ \mathrm{g/cm^3}.
-$$
+This approximation is adopted for a calculation accepting a density error of approximately 1% under these conditions. It should be reassessed at higher pressures, lower temperatures, or when sub-percent precision is required. The macro always assumes $Z=1$; it does not evaluate the virial correction or automatically determine whether Ar is in the gas phase.
 
 ## 2. Calculate mass thickness
 
@@ -168,9 +75,9 @@ $$
 For the default length $L=0.5\ \mathrm{cm}$:
 
 $$
-t_m\simeq0.002889990927\times0.5
-=0.001444995464\ \mathrm{g/cm^2}
-=1.444995464\ \mathrm{mg/cm^2}.
+t_m\simeq0.004006017\times0.5
+=0.002003008\ \mathrm{g/cm^2}
+=2.003008\ \mathrm{mg/cm^2}.
 $$
 
 `L_target` represents the distance traveled through Ar. Entrance and exit windows or other materials are not included.
@@ -235,23 +142,23 @@ Both the incident-energy scan and the 3.5 MeV depth profile use the same `propag
 
 ## Default results and outputs
 
-The following results use 250 K, 1.5 bar absolute pressure, a 5 mm target, and a 10 μm integration step. Energies are rounded to three decimal places, matching the console output.
+The following results use 180 K, 1.5 bar absolute pressure, a 5 mm target, and a 10 μm integration step. Energies are rounded to three decimal places, matching the console output.
 
 | Incident energy (MeV) | Exit energy (MeV) | Energy loss (MeV) |
 | ---: | ---: | ---: |
-| 3.0 | 2.893 | 0.107 |
-| 3.1 | 2.995 | 0.105 |
-| 3.2 | 3.098 | 0.102 |
-| 3.3 | 3.200 | 0.100 |
-| 3.4 | 3.302 | 0.098 |
-| 3.5 | 3.404 | 0.096 |
-| 3.6 | 3.506 | 0.094 |
-| 3.7 | 3.608 | 0.092 |
-| 3.8 | 3.710 | 0.090 |
-| 3.9 | 3.811 | 0.089 |
-| 4.0 | 3.913 | 0.087 |
+| 3.0 | 2.851 | 0.149 |
+| 3.1 | 2.954 | 0.146 |
+| 3.2 | 3.057 | 0.143 |
+| 3.3 | 3.161 | 0.139 |
+| 3.4 | 3.264 | 0.136 |
+| 3.5 | 3.366 | 0.134 |
+| 3.6 | 3.469 | 0.131 |
+| 3.7 | 3.572 | 0.128 |
+| 3.8 | 3.674 | 0.126 |
+| 3.9 | 3.776 | 0.124 |
+| 4.0 | 3.879 | 0.121 |
 
-The macro prints density, compressibility, mass thickness, and the energy scan to the console. It writes these PDFs beside the macro, replacing existing files with the same names:
+The macro prints the ideal-gas model assumption, density, mass thickness, and the energy scan to the console. It writes these PDFs beside the macro, replacing existing files with the same names:
 
 - `gas_target/target_thickness.pdf`: total energy loss versus incident proton energy.
 - `gas_target/energy_profile_3p5MeV.pdf`: proton energy versus depth for a 3.5 MeV incident proton.
@@ -260,7 +167,7 @@ The input SRIM ROOT file is read only. The macro does not write its calculated r
 
 ## Scope and numerical checks
 
-- The density function requires `T > 150.687 K` and positive absolute pressure. Phase selection at or below the critical temperature is not implemented.
+- The density function requires finite, positive temperature in K and absolute pressure in bar. These checks validate numerical inputs, not the physical applicability of the ideal-gas approximation.
 - Every integration energy, including the proposed next energy, must remain within the SRIM table range. If it falls below 2 MeV, the macro stops instead of extrapolating or clamping the energy to zero. A table extending to lower energies is needed for those conditions.
 - The calculation assumes uniform Ar and the specified beam path length. It does not include window losses, scattering-induced path changes, or energy straggling.
 - The source SRIM text file states that its table was transcribed from a supplied image. Input-data accuracy and equation-of-state model errors are separate from numerical integration error.
