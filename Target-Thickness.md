@@ -1,6 +1,6 @@
 # Ar Gas Target Thickness
 
-`gas_target/target_thickness.cc` calculates the Ar gas density from temperature and absolute pressure, then uses the specified target length to calculate mass thickness and proton energy loss. It includes the Ar constants and density equations from `gas_target/cal_density.cc`; loading that macro separately is unnecessary.
+`gas_target/target_thickness.cc` calculates the Ar gas density from temperature and absolute pressure, then uses the specified target length to calculate mass thickness and proton energy loss. The macro contains all constants and equations needed for the Ar density calculation.
 
 The geometrical thickness `L` is an input. The calculated mass thickness is `ρL`, the mass per unit area along the beam path. The macro does not infer the geometrical thickness from a measured energy loss.
 
@@ -39,7 +39,7 @@ An omitted or empty third argument selects the default ROOT file relative to the
 
 ## 1. Calculate the Ar density
 
-The calculation proceeds through reduced temperature and pressure, a Redlich–Kwong initial estimate, a Lee–Kesler compressibility correction, and conversion to mass density. The equations and constants below describe the current implementation inherited from `cal_density.cc`.
+The calculation proceeds through reduced temperature and pressure, a Redlich–Kwong initial estimate, a Lee–Kesler compressibility correction, and conversion to mass density. The equations and constants below describe the implementation in `target_thickness.cc`.
 
 ### Constants and unit conversion
 
@@ -59,11 +59,9 @@ P[\mathrm{Pa}]=10^5P[\mathrm{bar}],\qquad
 T_r=\frac{T}{T_c},\qquad P_r=\frac{P}{P_c}.
 $$
 
-The Torr conversion used for the plots in `cal_density.cc` is not used for this macro's pressure input.
-
 ### Redlich–Kwong initial estimate
 
-The original density macro provides the following expressions for the initial compressibility estimate:
+The initial compressibility estimate is calculated using the following expressions:
 
 $$
 A=0.08664\frac{P_r}{T_r},\quad
@@ -135,7 +133,7 @@ $$
 V_{r,n+1}=V_{r,n}-\lambda\frac{f(V_{r,n})}{f'(V_{r,n})}.
 $$
 
-The step scale starts at $\lambda=1$ and is halved until the proposed volume is positive and finite and the absolute residual decreases. Convergence requires $|f|<10^{-10}$, with a maximum of 1,000 iterations. This is tighter than the original `cal_density.cc` residual tolerance of 0.001. Failure to converge stops the calculation.
+The step scale starts at $\lambda=1$ and is halved until the proposed volume is positive and finite and the absolute residual decreases. Convergence requires $|f|<10^{-10}$, with a maximum of 1,000 iterations. Failure to converge stops the calculation.
 
 The two solutions give
 
@@ -272,12 +270,11 @@ The input SRIM ROOT file is read only. The macro does not write its calculated r
 - Every integration energy, including the proposed next energy, must remain within the SRIM table range. If it falls below 2 MeV, the macro stops instead of extrapolating or clamping the energy to zero. A table extending to lower energies is needed for those conditions.
 - The calculation assumes uniform Ar and the specified beam path length. It does not include window losses, scattering-induced path changes, or energy straggling.
 - The source SRIM text file states that its table was transcribed from a supplied image. Input-data accuracy and equation-of-state model errors are separate from numerical integration error.
-- Implementation checks compared the density with the original equations at all nine combinations of 200/250/300 K and 0.1/1.5/5 bar, finding relative differences below 0.2%. For a 3.5 MeV proton under the default conditions, reducing the integration step from 10 μm to 5 μm changed the exit energy by less than 10⁻⁵ MeV. These checks establish numerical consistency at those conditions, not overall physical accuracy.
+- For a 3.5 MeV proton under the default conditions, reducing the integration step from 10 μm to 5 μm changed the exit energy by less than 10⁻⁵ MeV. This check establishes integration-step consistency at those conditions, not overall physical accuracy.
 
 ## Source files
 
 - [Target thickness macro](https://github.com/haeing/potassium/blob/HEAD/gas_target/target_thickness.cc)
-- [Original density macro](https://github.com/haeing/potassium/blob/HEAD/gas_target/cal_density.cc)
 - [SRIM text table](https://github.com/haeing/potassium/blob/HEAD/data/SRIM_Argon_proton.txt)
 - [SRIM ROOT file](https://github.com/haeing/potassium/blob/HEAD/data/SRIM_Argon_proton.root)
 
