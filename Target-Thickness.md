@@ -40,7 +40,7 @@ The calculation proceeds through reduced temperature and pressure, a Redlich–K
 | Gas constant `R` | 8.31 J/(mol·K) |
 | Critical temperature `Tc` | 150.687 K | https://doi.org/10.1007/s10765-025-03603-8 |
 | Critical pressure `Pc` | 4,863,000 Pa = 4.863 MPa | https://doi.org/10.1007/s10765-025-03603-8 |
-| Molar mass `M` | 0.039948 kg/mol |
+| Molar mass `M` | 0.039948 kg/mol | https://webbook.nist.gov/cgi/cbook.cgi?Name=Argon |
 | Ar acentric factor `ω` | −0.004 |
 | Reference-fluid acentric factor `ωref` | 0.3978 |
 
