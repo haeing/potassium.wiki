@@ -127,33 +127,3 @@ E_{\mathrm{out}}=E(L),\qquad
 \Delta E=E_{\mathrm{in}}-E_{\mathrm{out}}.
 $$
 
-Both the incident-energy scan and the 3.5 MeV depth profile use the same `propagate()` function. Positions in the depth profile are converted from cm to mm.
-
-## Default results and outputs
-
-The following results use 180 K, 1.5 bar absolute pressure, a 5 mm target, and a 10 μm integration step. Energies are rounded to three decimal places, matching the console output.
-
-| Incident energy (MeV) | Exit energy (MeV) | Energy loss (MeV) |
-| ---: | ---: | ---: |
-| 3.0 | 2.851 | 0.149 |
-| 3.1 | 2.954 | 0.146 |
-| 3.2 | 3.057 | 0.143 |
-| 3.3 | 3.161 | 0.139 |
-| 3.4 | 3.264 | 0.136 |
-| 3.5 | 3.366 | 0.134 |
-| 3.6 | 3.469 | 0.131 |
-| 3.7 | 3.572 | 0.128 |
-| 3.8 | 3.674 | 0.126 |
-| 3.9 | 3.776 | 0.124 |
-| 4.0 | 3.879 | 0.121 |
-
-- `gas_target/target_thickness.pdf`: total energy loss versus incident proton energy.
-- `gas_target/energy_profile_3p5MeV.pdf`: proton energy versus depth for a 3.5 MeV incident proton.
-
-
-## Source files
-
-- [Target thickness macro](https://github.com/haeing/potassium/blob/HEAD/gas_target/target_thickness.cc)
-- [SRIM text table](https://github.com/haeing/potassium/blob/HEAD/data/SRIM_Argon_proton.txt)
-- [SRIM ROOT file](https://github.com/haeing/potassium/blob/HEAD/data/SRIM_Argon_proton.root)
-
