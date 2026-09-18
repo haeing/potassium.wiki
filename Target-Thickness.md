@@ -38,11 +38,13 @@ The calculation proceeds through reduced temperature and pressure, a Redlich–K
 | Constant | Value used in the macro | Reference |
 | --- | --- | --- |
 | Gas constant `R` | 8.31 J/(mol·K) |
-| Critical temperature `Tc` | 151.111 K | https://doi.org/10.1007/s10765-025-03603-8 |
-| Critical pressure `Pc` | 4,905,619.87669 Pa | https://doi.org/10.1007/s10765-025-03603-8 |
+| Critical temperature `Tc` | 150.687 K | [Table 1, Sotiriadou et al. (2025)](https://doi.org/10.1007/s10765-025-03603-8) |
+| Critical pressure `Pc` | 4,863,000 Pa = 4.863 MPa | [Table 1, Sotiriadou et al. (2025)](https://doi.org/10.1007/s10765-025-03603-8) |
 | Molar mass `M` | 0.039948 kg/mol |
 | Ar acentric factor `ω` | −0.004 |
 | Reference-fluid acentric factor `ωref` | 0.3978 |
+
+The critical constants are taken from Table 1 of the cited paper. Density is calculated with the Lee–Kesler method described below.
 
 Convert the input pressure from bar to Pa and calculate the reduced variables:
 
@@ -151,8 +153,8 @@ $$
 With the units listed above, $PM/(RTZ)$ is in kg/m³. The factor $10^{-3}$ converts it to g/cm³. At 250 K and 1.5 bar absolute pressure:
 
 $$
-Z\simeq0.998038,\qquad
-\rho\simeq0.002890\ \mathrm{g/cm^3}.
+Z\simeq0.998041932,\qquad
+\rho\simeq0.002889990927\ \mathrm{g/cm^3}.
 $$
 
 ## 2. Calculate mass thickness
@@ -166,9 +168,9 @@ $$
 For the default length $L=0.5\ \mathrm{cm}$:
 
 $$
-t_m\simeq0.002890\times0.5
-=0.001445\ \mathrm{g/cm^2}
-=1.445\ \mathrm{mg/cm^2}.
+t_m\simeq0.002889990927\times0.5
+=0.001444995464\ \mathrm{g/cm^2}
+=1.444995464\ \mathrm{mg/cm^2}.
 $$
 
 `L_target` represents the distance traveled through Ar. Entrance and exit windows or other materials are not included.
@@ -258,7 +260,7 @@ The input SRIM ROOT file is read only. The macro does not write its calculated r
 
 ## Scope and numerical checks
 
-- The density function requires `T > 151.111 K` and positive absolute pressure. Phase selection at or below the critical temperature is not implemented.
+- The density function requires `T > 150.687 K` and positive absolute pressure. Phase selection at or below the critical temperature is not implemented.
 - Every integration energy, including the proposed next energy, must remain within the SRIM table range. If it falls below 2 MeV, the macro stops instead of extrapolating or clamping the energy to zero. A table extending to lower energies is needed for those conditions.
 - The calculation assumes uniform Ar and the specified beam path length. It does not include window losses, scattering-induced path changes, or energy straggling.
 - The source SRIM text file states that its table was transcribed from a supplied image. Input-data accuracy and equation-of-state model errors are separate from numerical integration error.
