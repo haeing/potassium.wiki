@@ -35,7 +35,7 @@ The macro assumes ideal-gas behavior, $Z=1$, and calculates density directly fro
 
 | Constant | Value used in the macro | Reference |
 | --- | --- | --- |
-| Gas constant `R` | 8.31 J/(mol·K) | Numerical value used in the calculation |
+| Gas constant `R` | 8.31 J/(mol·K) | NIST CODATA |
 | Molar mass `M` | 0.039948 kg/mol | https://doi.org/10.1007/s10765-025-03603-8 |
 
 Convert absolute pressure from bar to Pa and calculate the mass density:
