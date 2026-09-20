@@ -1,5 +1,6 @@
 Welcome to the potassium wiki!
 
+* [[Physics]]
 * Gas Target
   * [[Target-Thickness]]
   * [[Target-Number-Density]]
