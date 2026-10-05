@@ -20,6 +20,8 @@ conda create -n thermal-fem -c conda-forge \
     python-gmsh
 ```
 
+> **Note:** Creating the environment may take several tens of minutes due to dependency resolution.
+
 Initialize Conda for the bash shell:
 
 ```bash
@@ -32,6 +34,12 @@ Then activate the environment:
 
 ```bash
 conda activate thermal-fem
+```
+
+Install `pyvista` for the visualization:
+
+```bash
+python -m pip install pyvista
 ```
 
 ## Run
