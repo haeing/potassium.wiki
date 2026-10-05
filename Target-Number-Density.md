@@ -1,6 +1,6 @@
 # Ar Target Number Density
 
-`gas_target/target_number_density.cc` calculates the volume number density and areal target number density of Ar using the ideal-gas equation. It uses the same temperature, absolute-pressure units, gas constant, molar mass, and default target length as [Target Thickness](Target-Thickness).
+`gas_target/thickness/target_number_density.cc` calculates the volume number density and areal target number density of Ar using the ideal-gas equation. It uses the same temperature, absolute-pressure units, gas constant, molar mass, and default target length as [Target Thickness](Target-Thickness).
 
 Volume number density counts Ar atoms per cm³. Areal target number density counts Ar atoms per cm² integrated along the beam path; it is distinct from mass thickness in mg/cm².
 
