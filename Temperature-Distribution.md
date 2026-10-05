@@ -29,6 +29,10 @@ conda activate thermal-fem
 
 ## Run
 
+The thermal simulation code is available in the
+⁠[gas_target/temperature](https://github.com/haeing/potassium/tree/main/gas_target/temperature)
+directory.
+
 Generate the geometry and mesh:
 
 ```bash
