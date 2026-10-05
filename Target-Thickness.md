@@ -1,6 +1,6 @@
 # Ar Gas Target Thickness
 
-`gas_target/target_thickness.cc` calculates the Ar gas density from temperature and absolute pressure using the ideal-gas equation, then uses the specified target length to calculate mass thickness and proton energy loss. The macro contains all constants and equations needed for the Ar density calculation.
+`gas_target/thickness/target_thickness.cc` calculates the Ar gas density from temperature and absolute pressure using the ideal-gas equation, then uses the specified target length to calculate mass thickness and proton energy loss. The macro contains all constants and equations needed for the Ar density calculation.
 
 The geometrical thickness `L` is an input. The calculated mass thickness is `ρL`, the mass per unit area along the beam path. The macro does not infer the geometrical thickness from a measured energy loss.
 
