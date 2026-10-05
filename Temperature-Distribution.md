@@ -21,6 +21,12 @@ conda create -n thermal-fem -c conda-forge \
     python-gmsh
 ```
 
+Activate it:
+
+```bash
+conda activate thermal-fem
+```
+
 ## Run
 
 Generate the geometry and mesh:
