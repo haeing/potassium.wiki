@@ -44,6 +44,13 @@ Run the thermal FEM calculation:
 python thermal_analysis.py
 ```
 
+
+<p align="center">
+
+  <img src="fig/temp_exm.png" width="600">
+
+</p>
+
 ## Physical Model
 
 The steady-state heat conduction equation is solved:
