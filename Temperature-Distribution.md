@@ -1,29 +1,16 @@
 ## Prerequisites
 
-- Python 3.11
-- DOLFINx 0.11.0
-- Gmsh
-- PETSc
-- MPI (MPICH)
+- Linux
+- Conda
 - ParaView (optional, for visualization)
 
+A Conda distribution such as Miniforge, Miniconda, or Anaconda can be used.
+Miniforge is recommended because the required packages are available
+through conda-forge.
 
 ## Environment Setup
 
-### 1. Install Miniforge
-
-```bash
-wget https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
-bash Miniforge3-Linux-x86_64.sh
-```
-
-Restart the terminal, or activate Conda manually:
-
-```bash
-source ~/miniforge3/bin/activate
-```
-
-### 2. Create the Conda environment
+Create the environment:
 
 ```bash
 conda create -n thermal-fem -c conda-forge \
@@ -32,11 +19,6 @@ conda create -n thermal-fem -c conda-forge \
     mpich \
     gmsh \
     python-gmsh
-```
-
-Activate the environment:
-```bash
-conda activate thermal-fem
 ```
 
 ## Run
