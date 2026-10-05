@@ -4,9 +4,6 @@
 - Conda
 - ParaView (optional, for visualization)
 
-A Conda distribution such as Miniforge, Miniconda, or Anaconda can be used.
-Miniforge is recommended because the required packages are available
-through conda-forge.
 
 ## Environment Setup
 
