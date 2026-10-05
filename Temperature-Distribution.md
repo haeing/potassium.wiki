@@ -81,3 +81,14 @@ where
 - $T\_\{\\mathrm\{env\}\}$ is the chamber/environment temperature
 
 Gas conduction is neglected because the target is assumed to operate under vacuum.
+
+**Note on copper thermal conductivity**
+
+The current value
+
+$$
+k\_\{\\mathrm\{Cu\}\} \= 400\~\\mathrm\{W\/\(m\\\,K\)\}
+$$
+
+is used as a constant conductivity for the initial FEM implementation and validation. It should not be regarded as an accurate thermal conductivity of copper at cryogenic temperatures.
+The thermal conductivity of copper varies strongly with temperature and depends strongly on copper purity and the residual resistivity ratio. Therefore, the current calculation is intended primarily to validate the geometry, boundary conditions, radiation model, and FEM workflow.
