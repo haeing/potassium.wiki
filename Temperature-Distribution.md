@@ -20,7 +20,15 @@ conda create -n thermal-fem -c conda-forge \
     python-gmsh
 ```
 
-Activate it:
+Initialize Conda for the bash shell:
+
+```bash
+conda init bash
+```
+
+Restart the terminal to apply the changes.
+
+Then activate the environment:
 
 ```bash
 conda activate thermal-fem
