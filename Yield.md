@@ -252,16 +252,16 @@ $$
 \quad[\mathrm{counts/s}]}.
 $$
 
-### 2. A 40 cm × 40 cm detector at 1 m
+### 2. A 40 cm × 40 cm detector at 2 m
 
-Assume a flat, fully active square detector centered on the line of sight to the target, with its surface normal pointing toward the target. The distance from the target center to the detector face center is $r=1.0$ m. Treat the target as a point source for this geometry.
+Assume a flat, fully active square detector centered on the line of sight to the target, with its surface normal pointing toward the target. The distance from the target center to the detector face center is $r=2.0$ m. Treat the target as a point source for this geometry.
 
 | Parameter | Value |
 | --- | --- |
 | Active face dimensions | 40 cm × 40 cm |
 | Active face area $A$ | 0.16 m² |
 | Half-widths $a,b$ | 0.20 m each |
-| Perpendicular distance $r$ | 1.0 m |
+| Perpendicular distance $r$ | 2.0 m |
 
 The exact solid angle of a centered rectangular face is
 
@@ -269,44 +269,44 @@ $$
 \Omega = 4\arctan\left[\frac{ab}{r\sqrt{r^2+a^2+b^2}}\right]
 $$
 
-Substituting $a=b=0.20$ m and $r=1.0$ m gives
+Substituting $a=b=0.20$ m and $r=2.0$ m gives
 
 $$
-\Omega = 4\arctan\left[\frac{0.20\times0.20}{1.0\sqrt{1.0^2+0.20^2+0.20^2}}\right]
-= 0.15388\ \mathrm{sr}.
+\Omega = 4\arctan\left[\frac{0.20\times0.20}{2.0\sqrt{2.0^2+0.20^2+0.20^2}}\right]
+= 0.039605\ \mathrm{sr}.
 $$
 
 For isotropic emission in the laboratory frame, the geometrical acceptance is
 
 $$
-f_{\Omega}=\frac{\Omega}{4\pi}=0.012246
+f_{\Omega}=\frac{\Omega}{4\pi}=0.0031516
 $$
 
-This corresponds to approximately **1.225%** of isotropically emitted neutrons.
+This corresponds to approximately **0.3152%** of isotropically emitted neutrons.
 
-The small-area approximation $\Omega\simeq A/r^2=0.16$ sr would overestimate the acceptance by about 4%, so the exact rectangular expression is used here.
+The small-area approximation $\Omega\simeq A/r^2=0.040$ sr would overestimate the acceptance by about 1%, so the exact rectangular expression is used here.
 
 With the constant-cross-section production estimate $R_n\simeq4.18\times10^7$ neutrons/s, the geometrical rate directed toward the active face, before attenuation, is
 
 $$
 R_{\mathrm{face,geom}}=R_n f_\Omega
-\simeq\boxed{5.12\times10^5\ \mathrm{neutrons/s}}.
+\simeq\boxed{1.32\times10^5\ \mathrm{neutrons/s}}.
 $$
 
 The detected signal count rate is therefore
 
 $$
-\boxed{R_{\mathrm{det}}\simeq5.12\times10^5\,
+\boxed{R_{\mathrm{det}}\simeq1.32\times10^5\,
 \epsilon_n\mathcal T_n f_{\mathrm{live}}
 \quad[\mathrm{counts/s}]},
 $$
 
 $$
-N_{\mathrm{det}}(1\ \mathrm{hour})\simeq1.84\times10^9\,
+N_{\mathrm{det}}(1\ \mathrm{hour})\simeq4.74\times10^8\,
 \epsilon_n\mathcal T_n f_{\mathrm{live}}.
 $$
 
-For example, if $\epsilon_n=0.10$, $\mathcal T_n=1$ and $f_{\mathrm{live}}=1$, the expected signal rate is $5.12\times10^4$ counts/s. This efficiency is illustrative; the detector material, thickness, threshold and response have not yet been specified.
+For example, if $\epsilon_n=0.10$, $\mathcal T_n=1$ and $f_{\mathrm{live}}=1$, the expected signal rate is $1.32\times10^4$ counts/s. This efficiency is illustrative; the detector material, thickness, threshold and response have not yet been specified.
 
 These values assume laboratory-frame isotropic emission and the constant 123.3 mb cross section. The detector's polar angle relative to the proton beam is not specified; an anisotropic angular distribution requires that angle and the differential cross section, as described below.
 
