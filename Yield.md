@@ -1,7 +1,3 @@
-# Nuclear Reaction Yield
-
-This page calculates neutron production and detector counts for a proton beam incident on a $^{40}\mathrm{Ar}$ gas target through the $^{40}\mathrm{Ar}(p,n)^{40}\mathrm{K}$ reaction. We distinguish the **reaction probability per incident proton** $Y$, the **neutron production rate** $R_n$ [s⁻¹], and the **detected count rate** $R_{\mathrm{det}}$ [counts/s].
-
 ## Beam
 
 The average proton beam current reaching the target is $I=1\ \mu\mathrm{A}$. Since each proton carries charge $+e$, the incident particle rate is
