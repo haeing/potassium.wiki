@@ -266,9 +266,14 @@ Assume a flat, fully active square detector centered on the line of sight to the
 The exact solid angle of a centered rectangular face is
 
 $$
-\Omega=4\tan^{-1}\!\left(\frac{ab}{r\sqrt{r^2+a^2+b^2}}\right)
-=4\tan^{-1}\!\left(\frac{0.20\times0.20}{1.0\sqrt{1.0^2+0.20^2+0.20^2}}\right)
-=\boxed{0.15388\ \mathrm{sr}}.
+\Omega = 4\arctan\left[\frac{ab}{r\sqrt{r^2+a^2+b^2}}\right]
+$$
+
+Substituting $a=b=0.20$ m and $r=1.0$ m gives
+
+$$
+\Omega = 4\arctan\left[\frac{0.20\times0.20}{1.0\sqrt{1.0^2+0.20^2+0.20^2}}\right]
+= 0.15388\ \mathrm{sr}.
 $$
 
 For isotropic emission in the laboratory frame, the geometrical acceptance is
