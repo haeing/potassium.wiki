@@ -279,9 +279,10 @@ $$
 For isotropic emission in the laboratory frame, the geometrical acceptance is
 
 $$
-f_\Omega=\frac{\Omega}{4\pi}
-=0.012246\simeq\boxed{1.225\%}.
+f_{\Omega}=\frac{\Omega}{4\pi}=0.012246
 $$
+
+This corresponds to approximately **1.225%** of isotropically emitted neutrons.
 
 The small-area approximation $\Omega\simeq A/r^2=0.16$ sr would overestimate the acceptance by about 4%, so the exact rectangular expression is used here.
 
