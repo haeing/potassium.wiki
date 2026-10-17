@@ -167,6 +167,41 @@ $$
 
 **The cross sections in this table are illustrative, not adopted physical cross sections.** The actual production rate requires $\sigma(E_p)$ at the relevant beam energy.
 
+### 3. Estimate using the supplied total cross section
+
+The supplied approximate total cross section for $^{40}\mathrm{Ar}(p,n)^{40}\mathrm{K}$ is
+
+$$
+\sigma_{\mathrm{ref}}=123.3\ \mathrm{mb}
+=1.233\times10^{-25}\ \mathrm{cm^2}
+\quad\text{at }E_{\mathrm{cm,ref}}=3.463\ \mathrm{MeV}.
+$$
+
+This is a user-supplied data point; its experimental reference and uncertainty have not yet been specified. Here “total” is taken to mean the angle-integrated neutron-production cross section for the $(p,n)$ channel, summed over final states.
+
+Using this value as a constant cross section throughout the gas gives
+
+$$
+Y\simeq N_t\sigma_{\mathrm{ref}}
+=(5.4322\times10^{19})(1.233\times10^{-25})
+=\boxed{6.70\times10^{-6}\ \mathrm{reactions/proton}},
+$$
+
+$$
+R_n=\frac{I}{e}Y
+=(6.2415\times10^{12})(6.6979\times10^{-6})
+\simeq\boxed{4.18\times10^7\ \mathrm{neutrons/s}},
+$$
+
+$$
+N_n(1\ \mathrm{hour})=R_n\times3600
+\simeq\boxed{1.50\times10^{11}\ \mathrm{neutrons}}.
+$$
+
+**Energy matching:** the supplied point at 3.463 MeV corresponds to $E_{p,\mathrm{lab}}\simeq(41/40)\times3.463=3.5496$ MeV. It lies about 36 keV above the unrounded Havar-based gas-entry estimate $E_{\mathrm{cm,in}}\simeq3.427$ MeV. The proton loses further energy inside the gas. Therefore, the result above is a constant-cross-section estimate using the supplied reference point, rather than a calculation with an energy-matched cross section over the actual target. A single point does not establish the cross section at lower energies or its target average.
+
+### 4. Energy-dependent yield
+
 If the cross section changes as the proton loses energy in the gas, use
 
 $$
@@ -209,7 +244,67 @@ $$
 \quad[\mathrm{counts/s}]}.
 $$
 
-### 2. Including angular and energy dependence
+With the constant-cross-section estimate $\langle\sigma\rangle\approx123.3$ mb above,
+
+$$
+\boxed{R_{\mathrm{det}}\approx4.18\times10^7
+\frac{\Omega}{4\pi}\epsilon_n\mathcal T_n f_{\mathrm{live}}
+\quad[\mathrm{counts/s}]}.
+$$
+
+### 2. A 40 cm × 40 cm detector at 1 m
+
+Assume a flat, fully active square detector centered on the line of sight to the target, with its surface normal pointing toward the target. The distance from the target center to the detector face center is $r=1.0$ m. Treat the target as a point source for this geometry.
+
+| Parameter | Value |
+| --- | --- |
+| Active face dimensions | 40 cm × 40 cm |
+| Active face area $A$ | 0.16 m² |
+| Half-widths $a,b$ | 0.20 m each |
+| Perpendicular distance $r$ | 1.0 m |
+
+The exact solid angle of a centered rectangular face is
+
+$$
+\Omega=4\tan^{-1}\!\left(\frac{ab}{r\sqrt{r^2+a^2+b^2}}\right)
+=4\tan^{-1}\!\left(\frac{0.20\times0.20}{1.0\sqrt{1.0^2+0.20^2+0.20^2}}\right)
+=\boxed{0.15388\ \mathrm{sr}}.
+$$
+
+For isotropic emission in the laboratory frame, the geometrical acceptance is
+
+$$
+f_\Omega=\frac{\Omega}{4\pi}
+=0.012246\simeq\boxed{1.225\%}.
+$$
+
+The small-area approximation $\Omega\simeq A/r^2=0.16$ sr would overestimate the acceptance by about 4%, so the exact rectangular expression is used here.
+
+With the constant-cross-section production estimate $R_n\simeq4.18\times10^7$ neutrons/s, the geometrical rate directed toward the active face, before attenuation, is
+
+$$
+R_{\mathrm{face,geom}}=R_n f_\Omega
+\simeq\boxed{5.12\times10^5\ \mathrm{neutrons/s}}.
+$$
+
+The detected signal count rate is therefore
+
+$$
+\boxed{R_{\mathrm{det}}\simeq5.12\times10^5\,
+\epsilon_n\mathcal T_n f_{\mathrm{live}}
+\quad[\mathrm{counts/s}]},
+$$
+
+$$
+N_{\mathrm{det}}(1\ \mathrm{hour})\simeq1.84\times10^9\,
+\epsilon_n\mathcal T_n f_{\mathrm{live}}.
+$$
+
+For example, if $\epsilon_n=0.10$, $\mathcal T_n=1$ and $f_{\mathrm{live}}=1$, the expected signal rate is $5.12\times10^4$ counts/s. This efficiency is illustrative; the detector material, thickness, threshold and response have not yet been specified.
+
+These values assume laboratory-frame isotropic emission and the constant 123.3 mb cross section. The detector's polar angle relative to the proton beam is not specified; an anisotropic angular distribution requires that angle and the differential cross section, as described below.
+
+### 3. Including angular and energy dependence
 
 When isotropic emission cannot be assumed, integrate the laboratory-frame differential cross section and detector response:
 
@@ -223,7 +318,7 @@ $$
 
 This is the expected signal count rate, excluding background counts.
 
-To determine a numerical count rate, the remaining inputs are the reaction cross section over the energy interval traversed in the gas, detector distance, area and angle, neutron-energy-dependent detection efficiency, and DAQ live time.
+To refine the count-rate prediction, the remaining inputs are the reaction cross section over the energy interval traversed in the gas, the neutron angular distribution and detector polar angle relative to the beam, neutron-energy-dependent detection efficiency, neutron transmission, and DAQ live time.
 
 ### References
 
