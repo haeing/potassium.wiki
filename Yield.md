@@ -8,14 +8,7 @@ $$
 =6.2415\times10^{12}\ \mathrm{protons/s}.
 $$
 
-For a constant current over an irradiation time $t$,
-
-$$
-N_p=\frac{It}{e},\qquad
-N_p(1\ \mathrm{hour})=2.247\times10^{16}\ \mathrm{protons}.
-$$
-
-For a time-dependent current, use the integrated charge $Q=\int I(t)dt$ and $N_p=Q/e$. The current above is the current actually incident on the target; a current measured upstream must be corrected for beam transport losses.
+This means that about **6.24 trillion protons reach the target every second**. Use the current actually reaching the gas target in this calculation.
 
 ### Entrance-window energy loss
 
@@ -155,14 +148,6 @@ $$
 \boxed{R_n=3.3905\times10^5\left(\frac{\sigma}{1\ \mathrm{mb}}\right)\ \mathrm{neutrons/s}}.
 $$
 
-| Assumed cross section | Neutron production rate | Neutrons produced in 1 hour |
-| --- | --- | --- |
-| 1 mb | $3.39\times10^5$ s⁻¹ | $1.22\times10^9$ |
-| 10 mb | $3.39\times10^6$ s⁻¹ | $1.22\times10^{10}$ |
-| 100 mb | $3.39\times10^7$ s⁻¹ | $1.22\times10^{11}$ |
-
-**The cross sections in this table are illustrative, not adopted physical cross sections.** The actual production rate requires $\sigma(E_p)$ at the relevant beam energy.
-
 ### 3. Estimate using the supplied total cross section
 
 The supplied approximate total cross section for $^{40}\mathrm{Ar}(p,n)^{40}\mathrm{K}$ is
@@ -189,11 +174,6 @@ R_n=\frac{I}{e}Y
 \simeq\boxed{4.18\times10^7\ \mathrm{neutrons/s}},
 $$
 
-$$
-N_n(1\ \mathrm{hour})=R_n\times3600
-\simeq\boxed{1.50\times10^{11}\ \mathrm{neutrons}}.
-$$
-
 **Energy matching:** the supplied point at 3.463 MeV corresponds to $E_{p,\mathrm{lab}}\simeq(41/40)\times3.463=3.5496$ MeV. It lies about 36 keV above the unrounded Havar-based gas-entry estimate $E_{\mathrm{cm,in}}\simeq3.427$ MeV. The proton loses further energy inside the gas. Therefore, the result above is a constant-cross-section estimate using the supplied reference point, rather than a calculation with an energy-matched cross section over the actual target. A single point does not establish the cross section at lower energies or its target average.
 
 ### 4. Energy-dependent yield
@@ -207,120 +187,103 @@ R_n=\frac{I}{e}\int_0^L n_V(x)\sigma[E_p(x)]dx
 \langle\sigma\rangle=\frac{1}{N_t}\int_0^L n_V(x)\sigma[E_p(x)]dx.
 $$
 
-Replace $\sigma$ in the table and formulas above with $\langle\sigma\rangle$. Here $E_p(x)$ denotes the local laboratory energy; convert to the center-of-mass frame if required by the cross-section data. Calculate $E_p(x)$ using the stopping-power integration in [Target Thickness](Target-Thickness), starting from the Havar-corrected gas-entry energy above. Check the constant-cross-section approximation especially near reaction thresholds or resonances.
+Replace $\sigma$ in the formulas above with $\langle\sigma\rangle$. Here $E_p(x)$ denotes the local laboratory energy; convert to the center-of-mass frame if required by the cross-section data. Calculate $E_p(x)$ using the stopping-power integration in [Target Thickness](Target-Thickness), starting from the Havar-corrected gas-entry energy above. Check the constant-cross-section approximation especially near reaction thresholds or resonances.
 
 ## Neutron detector
 
-### 1. From production rate to detected count rate
+The calculation has two steps: find how many neutrons reach the detector each second, then multiply by the detector efficiency to find how many are counted each second.
 
-If neutron emission is isotropic in the laboratory frame and a representative efficiency can be used,
+Assume neutrons are emitted equally in all directions in the laboratory frame (**isotropic emission**). For this introductory estimate, use only the detector solid angle and detection efficiency:
 
 $$
-R_{\mathrm{det}}=R_n\frac{\Omega}{4\pi}\epsilon_n\mathcal T_n f_{\mathrm{live}},
-\qquad
-N_{\mathrm{det}}=R_{\mathrm{det}}t.
+R_{\mathrm{det}}=R_n\frac{\Omega}{4\pi}\epsilon_n.
 $$
 
 | Symbol | Meaning |
 | --- | --- |
-| $\Omega$ | Detector solid angle viewed from the target [sr] |
-| $\epsilon_n$ | Detection efficiency for neutrons incident on the detector; depends on energy and analysis cuts |
-| $\mathcal T_n$ | Neutron transmission through the target, windows, and intervening materials to the detector |
-| $f_{\mathrm{live}}$ | DAQ live-time fraction |
-| $t$ | Elapsed measurement time [s] |
+| $R_n$ | Neutrons produced in the target per second [neutrons/s] |
+| $\Omega$ | Solid angle covered by the detector, viewed from the target [sr] |
+| $\Omega/(4\pi)$ | Fraction of emitted neutrons that travel toward the detector |
+| $\epsilon_n$ | Fraction of neutrons reaching the detector that produce a recorded count |
+| $R_{\mathrm{det}}$ | Recorded neutron signal rate [counts/s] |
 
-For a detector far from the target relative to the target size, with detector area small compared with the squared distance, use $\Omega\simeq A\cos\alpha/r^2$, where $A$ is the detector area, $r$ is the distance, and $\alpha$ is the angle between the detector normal and the neutron incidence direction. For a nearby detector and an extended target, average the solid angle over reaction positions.
+A full sphere covers $4\pi$ sr. Dividing the detector solid angle by $4\pi$ therefore gives the fraction of all directions covered by the detector. An efficiency of 0.10 means that, on average, 10 out of every 100 neutrons reaching the detector are counted.
 
-For the current reference conditions, this simplified model gives
+### 1. Detector solid angle at 2 m
 
-$$
-\boxed{R_{\mathrm{det}}=3.3905\times10^5
-\left(\frac{\langle\sigma\rangle}{1\ \mathrm{mb}}\right)
-\frac{\Omega}{4\pi}\epsilon_n\mathcal T_n f_{\mathrm{live}}
-\quad[\mathrm{counts/s}]}.
-$$
-
-With the constant-cross-section estimate $\langle\sigma\rangle\approx123.3$ mb above,
-
-$$
-\boxed{R_{\mathrm{det}}\approx4.18\times10^7
-\frac{\Omega}{4\pi}\epsilon_n\mathcal T_n f_{\mathrm{live}}
-\quad[\mathrm{counts/s}]}.
-$$
-
-### 2. A 40 cm × 40 cm detector at 2 m
-
-Assume a flat, fully active square detector centered on the line of sight to the target, with its surface normal pointing toward the target. The distance from the target center to the detector face center is $r=2.0$ m. Treat the target as a point source for this geometry.
+Use a **40 cm × 40 cm active face at 2 m** from the target. The detector faces the target directly, and the distance is measured from the target center to the center of the detector face. Treat the target as a point source.
 
 | Parameter | Value |
 | --- | --- |
 | Active face dimensions | 40 cm × 40 cm |
 | Active face area $A$ | 0.16 m² |
 | Half-widths $a,b$ | 0.20 m each |
-| Perpendicular distance $r$ | 2.0 m |
+| Distance $r$ | 2.0 m |
 
-The exact solid angle of a centered rectangular face is
-
-$$
-\Omega = 4\arctan\left[\frac{ab}{r\sqrt{r^2+a^2+b^2}}\right]
-$$
-
-Substituting $a=b=0.20$ m and $r=2.0$ m gives
+A quick estimate is $\Omega\approx A/r^2=0.040$ sr. The exact expression for this rectangular face is
 
 $$
-\Omega = 4\arctan\left[\frac{0.20\times0.20}{2.0\sqrt{2.0^2+0.20^2+0.20^2}}\right]
-= 0.039605\ \mathrm{sr}.
+\Omega=4\arctan\left[\frac{ab}{r\sqrt{r^2+a^2+b^2}}\right].
 $$
 
-For isotropic emission in the laboratory frame, the geometrical acceptance is
+Substituting the dimensions gives
 
 $$
-f_{\Omega}=\frac{\Omega}{4\pi}=0.0031516
+\Omega=4\arctan\left[\frac{0.20\times0.20}{2.0\sqrt{2.0^2+0.20^2+0.20^2}}\right]
+=0.039605\ \mathrm{sr}.
 $$
 
-This corresponds to approximately **0.3152%** of isotropically emitted neutrons.
-
-The small-area approximation $\Omega\simeq A/r^2=0.040$ sr would overestimate the acceptance by about 1%, so the exact rectangular expression is used here.
-
-With the constant-cross-section production estimate $R_n\simeq4.18\times10^7$ neutrons/s, the geometrical rate directed toward the active face, before attenuation, is
+For isotropic emission in the laboratory frame, the fraction reaching the detector is
 
 $$
-R_{\mathrm{face,geom}}=R_n f_\Omega
-\simeq\boxed{1.32\times10^5\ \mathrm{neutrons/s}}.
+\frac{\Omega}{4\pi}=\frac{0.039605}{4\pi}=0.0031516.
 $$
 
-The detected signal count rate is therefore
+The detector therefore covers approximately **0.3152%** of the emitted neutrons.
+
+### 2. Neutrons reaching the detector per second
+
+Using the production rate calculated with the constant 123.3 mb cross section,
 
 $$
-\boxed{R_{\mathrm{det}}\simeq1.32\times10^5\,
-\epsilon_n\mathcal T_n f_{\mathrm{live}}
-\quad[\mathrm{counts/s}]},
+R_n\simeq4.18\times10^7\ \mathrm{neutrons/s},
 $$
 
 $$
-N_{\mathrm{det}}(1\ \mathrm{hour})\simeq4.74\times10^8\,
-\epsilon_n\mathcal T_n f_{\mathrm{live}}.
+R_{\mathrm{incident}}=R_n\frac{\Omega}{4\pi}
+=(4.18\times10^7)(0.0031516)
+\simeq1.32\times10^5\ \mathrm{neutrons/s}.
 $$
 
-For example, if $\epsilon_n=0.10$, $\mathcal T_n=1$ and $f_{\mathrm{live}}=1$, the expected signal rate is $1.32\times10^4$ counts/s. This efficiency is illustrative; the detector material, thickness, threshold and response have not yet been specified.
+About **132,000 neutrons per second reach the detector face** in this simplified model.
 
-These values assume laboratory-frame isotropic emission and the constant 123.3 mb cross section. The detector's polar angle relative to the proton beam is not specified; an anisotropic angular distribution requires that angle and the differential cross section, as described below.
+### 3. Detected counts per second
 
-### 3. Including angular and energy dependence
-
-When isotropic emission cannot be assumed, integrate the laboratory-frame differential cross section and detector response:
+Multiply the incident neutron rate by the detector efficiency:
 
 $$
-R_{\mathrm{det}}=\frac{I}{e}f_{\mathrm{live}}
-\int_0^L n_V(x)dx
-\int_{\Omega_{\mathrm{det}}(x)}d\Omega\int dE_n\,
-\frac{d^2\sigma[E_p(x)]}{d\Omega\,dE_n}
-\epsilon_n(E_n,\Omega)\mathcal T_n(E_n,x,\Omega).
+R_{\mathrm{det}}=R_{\mathrm{incident}}\epsilon_n
+\simeq1.32\times10^5\epsilon_n\ \mathrm{counts/s}.
 $$
 
-This is the expected signal count rate, excluding background counts.
+The efficiency has not yet been specified. The following values illustrate its effect:
 
-To refine the count-rate prediction, the remaining inputs are the reaction cross section over the energy interval traversed in the gas, the neutron angular distribution and detector polar angle relative to the beam, neutron-energy-dependent detection efficiency, neutron transmission, and DAQ live time.
+| Assumed efficiency | Detected signal rate [counts/s] |
+| --- | --- |
+| 0.01 (1%) | $1.32\times10^3$ |
+| 0.10 (10%) | $1.32\times10^4$ |
+| 0.50 (50%) | $6.59\times10^4$ |
+
+The calculation follows one chain:
+
+$$
+\underbrace{\frac{I}{e}N_t\sigma}_{\text{neutrons produced per second}}
+\times\underbrace{\frac{\Omega}{4\pi}}_{\text{fraction reaching the detector}}
+\times\underbrace{\epsilon_n}_{\text{fraction counted}}
+=R_{\mathrm{det}}.
+$$
+
+This introductory model assumes a constant cross section and isotropic emission, and neglects neutron losses between the target and detector and counting-system dead time. A nonuniform neutron angular distribution would change the fraction reaching the detector.
 
 ### References
 
