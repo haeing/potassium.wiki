@@ -8,8 +8,6 @@ $$
 =6.2415\times10^{12}\ \mathrm{protons/s}.
 $$
 
-This means that about **6.24 trillion protons reach the target every second**. Use the current actually reaching the gas target in this calculation.
-
 ### Entrance-window energy loss
 
 The proton laboratory kinetic energy **before the entrance window** is $E_0=4.0\ \mathrm{MeV}$. The beam passes through a **10 μm Havar foil** before entering the gas. Assume normal incidence, an uncoated foil, and no additional material between the foil and gas.
