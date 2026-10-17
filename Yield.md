@@ -125,10 +125,6 @@ N_t=5.4322\times10^{19}
 \quad[\mathrm{atoms/cm^2}].
 $$
 
-Including the real-gas compressibility factor $Z$ gives $n_V=P/(Zk_BT)$. The values here are initial estimates without a real-gas correction at 100 K. For a nonuniform temperature, integrate $P/[Z(x)k_BT(x)]$ along the beam path. If the atomic fraction of $^{40}\mathrm{Ar}$ is $f_{40}<1$, use $f_{40}N_t$ as the reacting isotope areal density.
-
-Related calculations: [Target Number Density](Target-Number-Density), [Target Thickness](Target-Thickness).
-
 ### 2. Reaction probability and neutron production rate
 
 If the entire beam traverses the target, beam attenuation is negligible, and the cross section $\sigma$ is nearly constant throughout the target,
