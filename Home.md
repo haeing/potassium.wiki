@@ -10,3 +10,4 @@ Welcome to the potassium wiki!
   * [[Temperature-Distribution]]
   * [[Target-Thickness Measurement]]
 * Neutron Detector
+  * [[Property]]
