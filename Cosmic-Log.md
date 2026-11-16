@@ -1,13 +1,24 @@
-| runnumber | Neutron 1-1 HV [V] | Neutron 1-2 HV [V] | Neutron 2-1 HV [V] | Neutron 2-2 HV [V] | Trig 1 HV [V] | Trig 2 HV [V] | Trigger |
+| PMT | Channel |
+|---|---|
+| Neutron 1-1 | ch04 |
+| Neutron 1-2 | ch05 |
+| Neutron 2-1 | ch06 |
+| Neutron 2-2 | ch07 |
+| Trig 1 | ch10 |
+| Trig 2 | ch11 |
+
+The channel mapping is explicitly recorded for runs 56–118. Channel numbers are not specified for runs 1–55.
+
+| Run number | Neutron 1-1 HV [V] | Neutron 1-2 HV [V] | Neutron 2-1 HV [V] | Neutron 2-2 HV [V] | Trig 1 HV [V] | Trig 2 HV [V] | Trigger |
 |---|---|---|---|---|---|---|---|
-| 01 | 1500 | 1500 | 1500 | 1500 | 1750 | 1750 | 미기록 |
-| 02 | 1500 | 1500 | 1500 | 1500 | 1750 | 1750 | 미기록 |
-| 03 | 1500 | 1500 | 1500 | 1500 | 1750 | 1750 | 미기록 |
-| 04 | 1500 | 1500 | 1500 | 1500 | 1750 | 1750 | 미기록 |
-| 05 | 1700 | 1700 | 1700 | 1700 | 1750 | 1750 | 미기록 |
-| 06 | 1300 | 1300 | 1300 | 1300 | 1750 | 1750 | 미기록 |
-| 07 | 1600 | 1600 | 1600 | 1600 | 1750 | 1750 | 미기록 |
-| 08 | 1525 | 1525 | 1530 | 1580 | 1750 | 1750 | 미기록 |
+| 01 | 1500 | 1500 | 1500 | 1500 | 1750 | 1750 | Not recorded |
+| 02 | 1500 | 1500 | 1500 | 1500 | 1750 | 1750 | Not recorded |
+| 03 | 1500 | 1500 | 1500 | 1500 | 1750 | 1750 | Not recorded |
+| 04 | 1500 | 1500 | 1500 | 1500 | 1750 | 1750 | Not recorded |
+| 05 | 1700 | 1700 | 1700 | 1700 | 1750 | 1750 | Not recorded |
+| 06 | 1300 | 1300 | 1300 | 1300 | 1750 | 1750 | Not recorded |
+| 07 | 1600 | 1600 | 1600 | 1600 | 1750 | 1750 | Not recorded |
+| 08 | 1525 | 1525 | 1530 | 1580 | 1750 | 1750 | Not recorded |
 | 09 | 1525 | 1525 | 1520 | 1580 | 1750 | 1750 | trg : pmt 2-1, 6ns delay |
 | 10 | 1529 | 1527 | 1520 | 1580 | 1750 | 1750 | trg : pmt 2-1, 6ns delay |
 | 11 | 1529 | 1527 | 1520 | 1580 | 1750 | 1750 | trg : pmt 2-1, 6ns delay |
@@ -106,23 +117,21 @@
 | 104 | 1535 | 1520 | 1520 | 1580 | 1580 | 1650 | ONLY finger 1,2PMT : OR |
 | 105 | 1535 | 1520 | 1520 | 1580 | 1575 | 1650 | ONLY finger 1,2PMT : OR |
 | 106 | 1535 | 1520 | 1520 | 1580 | 1575 | 1650 | (PMT1 AND PMT2) OR (PMT3 AND PMT4) |
-| 107 | 1535 | 1520 | 1520 | 1580 | 1575 | 1650 | Tirgger : Only Finger01 |
-| 108 | 1535 | 1520 | 1520 | 1580 | 1575 | 1650 | Tirgger : (PMT1 AND PMT2) OR (PMT3 AND PMT4) |
-| 109 | 1535 | 1520 | 1520 | 1580 | 1560 | 1660 | Tirgger : (PMT1 AND PMT2) OR (PMT3 AND PMT4) |
-| 110 | 1535 | 1550 | 1520 | 1580 | 1555 | 1665 | Tirgger : (PMT1 AND PMT2) OR (PMT3 AND PMT4) |
-| 111 | 1535 | 1540 | 1520 | 1580 | 1555 | 1665 | Tirgger : (PMT1 AND PMT2) OR (PMT3 AND PMT4) |
-| 112 (beta) | 1535 | 1540 | 1520 | 1580 | 1555 | 1665 | Tirgger : (PMT1 AND PMT2) |
-| 113 (beta) | 1535 | 1540 | 1520 | 1580 | 1555 | 1665 | Tirgger : (PMT3 AND PMT4) |
-| 114 | 1535 | 1540 | 1520 | 1580 | 1555 | 1665 | Tirgger : (PMT1 AND PMT2 AND PMT3 AND PMT4) AND (finger1 AND finger2) |
-| 115 | 1535 | 1540 | 1520 | 1580 | 1525 | 1680 | Tirgger : Finger01 AND Finger02 |
-| 115 | 1535 | 1540 | 1520 | 1580 | 1525 | 1685 | Tirgger : Finger01 AND Finger02 |
-| 116 | 1535 | 1540 | 1520 | 1580 | 1525 | 1685 | Tirgger : PMT1,2,3,4 AND |
-| 117 | 1535 | 1540 | 1520 | 1580 | 1525 | 1685 | Tirgger : Finger01 AND Finger02 |
-| 118 | 1535 | 1540 | 1520 | 1580 | 1525 | 1685 | Tirgger : Finger01 AND Finger02<br>Cross each trigger |
+| 107 | 1535 | 1520 | 1520 | 1580 | 1575 | 1650 | Trigger: Only Finger01 |
+| 108 | 1535 | 1520 | 1520 | 1580 | 1575 | 1650 | Trigger: (PMT1 AND PMT2) OR (PMT3 AND PMT4) |
+| 109 | 1535 | 1520 | 1520 | 1580 | 1560 | 1660 | Trigger: (PMT1 AND PMT2) OR (PMT3 AND PMT4) |
+| 110 | 1535 | 1550 | 1520 | 1580 | 1555 | 1665 | Trigger: (PMT1 AND PMT2) OR (PMT3 AND PMT4) |
+| 111 | 1535 | 1540 | 1520 | 1580 | 1555 | 1665 | Trigger: (PMT1 AND PMT2) OR (PMT3 AND PMT4) |
+| 112 (beta) | 1535 | 1540 | 1520 | 1580 | 1555 | 1665 | Trigger: (PMT1 AND PMT2) |
+| 113 (beta) | 1535 | 1540 | 1520 | 1580 | 1555 | 1665 | Trigger: (PMT3 AND PMT4) |
+| 114 | 1535 | 1540 | 1520 | 1580 | 1555 | 1665 | Trigger: (PMT1 AND PMT2 AND PMT3 AND PMT4) AND (finger1 AND finger2) |
+| 115 | 1535 | 1540 | 1520 | 1580 | 1525 | 1680 | Trigger: Finger01 AND Finger02 |
+| 115 | 1535 | 1540 | 1520 | 1580 | 1525 | 1685 | Trigger: Finger01 AND Finger02 |
+| 116 | 1535 | 1540 | 1520 | 1580 | 1525 | 1685 | Trigger: PMT1,2,3,4 AND |
+| 117 | 1535 | 1540 | 1520 | 1580 | 1525 | 1685 | Trigger: Finger01 AND Finger02 |
+| 118 | 1535 | 1540 | 1520 | 1580 | 1525 | 1685 | Trigger: Finger01 AND Finger02<br>Cross each trigger |
 
-
-- 출처: `potassium/neutron/cosmic/data/log.txt`. 로그에 명시된 값만 기입했으며, 미기록 항목은 추정하지 않았습니다.
-- Trig 1/2는 로그의 finger_counter1/2입니다. Trigger 열의 PMT1/2/3/4는 로그 표기를 유지했습니다.
-- 초기 run의 `trg: pmt 2-1, 6ns delay`와 AND/OR 설명은 함께 원문대로 기입했습니다. 이 기록만으로 두 설명의 회로상 관계를 확정할 수 없습니다.
-- run 115는 원본 로그에 두 번 있어 두 행을 기록 순서대로 유지했습니다. Trig 2 HV는 각각 1680 V, 1685 V입니다.
-- 채널 매핑은 run 56–118에 명시되어 있습니다: Neutron 1-1 → ch04, 1-2 → ch05, 2-1 → ch06, 2-2 → ch07, Trig 1 → ch10, Trig 2 → ch11. run 1–55에는 채널 번호가 명시되어 있지 않습니다.
+- Source: `potassium/neutron/cosmic/data/log.txt`. Only explicitly recorded values are included; missing information has not been inferred.
+- Trig 1/2 correspond to finger_counter1/2 in the log. PMT1/2/3/4 in the Trigger column retain the log's notation.
+- For early runs, both `trg: pmt 2-1, 6ns delay` and the AND/OR descriptions are retained as recorded. Their relationship in the trigger circuit cannot be determined from these entries alone.
+- Run 115 appears twice in the source log. Both entries are retained in their original order, with Trig 2 HV values of 1680 V and 1685 V, respectively.
