@@ -2,6 +2,7 @@ Welcome to the potassium wiki!
 
 * [[Physics]]
   * [[Yield]]
+  * [[Kinematics]]
 * Gas Target
   * [[Flow-Schematic]]
   * [[Target-Thickness]]
