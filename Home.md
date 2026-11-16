@@ -12,4 +12,4 @@ Welcome to the potassium wiki!
 * Neutron Detector
   * [[Property]]
   * [[Cosmic]]
-    * [[Log]]
+    * [[Cosmic-Log]]
