@@ -130,8 +130,3 @@ The channel mapping is explicitly recorded for runs 56–118. Channel numbers ar
 | 116 | 1535 | 1540 | 1520 | 1580 | 1525 | 1685 | Trigger: PMT1,2,3,4 AND |
 | 117 | 1535 | 1540 | 1520 | 1580 | 1525 | 1685 | Trigger: Finger01 AND Finger02 |
 | 118 | 1535 | 1540 | 1520 | 1580 | 1525 | 1685 | Trigger: Finger01 AND Finger02<br>Cross each trigger |
-
-- Source: `potassium/neutron/cosmic/data/log.txt`. Only explicitly recorded values are included; missing information has not been inferred.
-- Trig 1/2 correspond to finger_counter1/2 in the log. PMT1/2/3/4 in the Trigger column retain the log's notation.
-- For early runs, both `trg: pmt 2-1, 6ns delay` and the AND/OR descriptions are retained as recorded. Their relationship in the trigger circuit cannot be determined from these entries alone.
-- Run 115 appears twice in the source log. Both entries are retained in their original order, with Trig 2 HV values of 1680 V and 1685 V, respectively.
