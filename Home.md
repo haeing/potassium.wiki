@@ -14,3 +14,4 @@ Welcome to the potassium wiki!
   * [[Property]]
   * [[Cosmic]]
     * [[Cosmic-Log]]
+  * [[AmBe]]
